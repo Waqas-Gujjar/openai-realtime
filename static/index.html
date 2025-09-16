@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenAI Realtime Voice Agent</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 24px; }
+      .row { display: flex; gap: 24px; align-items: flex-start; }
+      .col { flex: 1; min-width: 280px; }
+      .box { border: 1px solid #ccc; padding: 12px; }
+      #log { white-space: pre-wrap; height: 160px; overflow: auto; }
+      #guidelines { max-height: 200px; overflow: auto; }
+      label { display: block; margin-top: 8px; }
+      textarea { width: 100%; height: 140px; }
+      button { margin-top: 8px; }
+      .kv { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </head>
+  <body>
+    <h2>OpenAI Realtime Voice Agent</h2>
+
+    <div class="row">
+      <div class="col box">
+        <h3>Guidelines</h3>
+        <div id="guidelines"></div>
+        <label>Title <input id="g-title" placeholder="my_guidelines.md" /></label>
+        <label>Content</label>
+        <textarea id="g-content" placeholder="# Title\nRules..."></textarea>
+        <button id="g-upload">Upload & Embed</button>
+        <div id="g-status"></div>
+      </div>
+
+      <div class="col box">
+        <h3>Call Controls</h3>
+        <button id="start">Start</button>
+        <button id="stop" disabled>Stop</button>
+        <button id="test-response" disabled>Test Response</button>
+        <label>Voice
+          <select id="voice">
+            <option value="marin">marin</option>
+            <option value="cedar">cedar</option>
+            <option value="sage">sage</option>
+            <option value="verse">verse</option>
+            <option value="echo">echo</option>
+            <option value="shimmer">shimmer</option>
+            <option value="alloy">alloy</option>
+            <option value="ash">ash</option>
+            <option value="ballad">ballad</option>
+            <option value="coral">coral</option>
+          </select>
+        </label>
+        <h4>Live Transcript</h4>
+        <div id="partial" style="color: #666; font-style: italic;"></div>
+        <h4>Conversation</h4>
+        <div id="final" class="kv" style="max-height: 200px; overflow-y: auto; border: 1px solid #eee; padding: 8px;"></div>
+      </div>
+
+      <div class="col box">
+        <h3>Live Status</h3>
+        <div>Stage: <span id="stage">idle</span></div>
+        <div class="kv" id="perf"></div>
+        <h4>Log</h4>
+        <div id="log" class="kv"></div>
+      </div>
+    </div>
+
+    <script src="/client.js"></script>
+  </body>
+  </html>
+
+
